@@ -24,7 +24,7 @@ public class FormularioProductoActivity extends AppCompatActivity {
         etPrecio = findViewById(R.id.etPrecio);
         btnGuardar = findViewById(R.id.btnGuardar);
 
-        // 🔎 Detectar si viene en modo edición
+        //  Detectar si viene en modo edición
         if (getIntent().hasExtra("editar")) {
             esEdicion = getIntent().getBooleanExtra("editar", false);
             posicion = getIntent().getIntExtra("posicion", -1);
@@ -49,7 +49,7 @@ public class FormularioProductoActivity extends AppCompatActivity {
             double precio = Double.parseDouble(precioTexto);
 
             if (esEdicion && posicion != -1) {
-                // 🔄 ACTUALIZAR
+                // ACTUALIZAR
                 Producto producto = ProductoRepository.listaProductos.get(posicion);
                 producto.setNombre(nombre);
                 producto.setPrecio(precio);
@@ -57,7 +57,7 @@ public class FormularioProductoActivity extends AppCompatActivity {
                 Toast.makeText(this, "Producto actualizado", Toast.LENGTH_SHORT).show();
 
             } else {
-                // ➕ CREAR
+                // CREAR
                 Producto producto = new Producto(nombre, precio);
                 ProductoRepository.listaProductos.add(producto);
 
